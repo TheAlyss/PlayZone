@@ -1,0 +1,73 @@
+/* PlayZone design. Change the colours and fonts here and every page follows. */
+:root {
+    --pz-ink: #16202a;
+    --pz-accent: #d63a24;
+    --pz-accent-dark: #b22d1a;
+    --pz-highlight: #ffc53d;
+    --pz-surface: #ffffff;
+    --pz-background: #f4f5f3;
+    --pz-border: #d9dcd7;
+    --pz-radius: 6px;
+
+    --bs-body-font-family: "Barlow", system-ui, sans-serif;
+    --bs-body-color: var(--pz-ink);
+    --bs-body-bg: var(--pz-background);
+    --bs-link-color-rgb: 178, 45, 26;
+    --bs-link-hover-color-rgb: 22, 32, 42;
+}
+
+h1, h2, h3, .h4, .h5, .navbar-brand, .pz-price {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+}
+
+/* Navigation and footer */
+.pz-navbar { background: var(--pz-ink); border-bottom: 4px solid var(--pz-highlight); }
+.pz-navbar .navbar-brand { font-size: 1.75rem; }
+.pz-navbar .nav-link { color: #d5dade; }
+.pz-navbar .nav-link:hover, .pz-navbar .nav-link.active { color: var(--pz-highlight); }
+
+.pz-footer { background: var(--pz-ink); color: #d5dade; padding: 1.25rem 0; }
+.pz-footer a { color: var(--pz-highlight); }
+
+/* Buttons */
+.btn { border-radius: var(--pz-radius); font-weight: 600; }
+.btn-primary {
+    --bs-btn-bg: var(--pz-accent);
+    --bs-btn-border-color: var(--pz-accent);
+    --bs-btn-hover-bg: var(--pz-accent-dark);
+    --bs-btn-hover-border-color: var(--pz-accent-dark);
+    --bs-btn-active-bg: var(--pz-accent-dark);
+    --bs-btn-active-border-color: var(--pz-accent-dark);
+    --bs-btn-disabled-bg: var(--pz-accent);
+    --bs-btn-disabled-border-color: var(--pz-accent);
+}
+
+/* Home banner */
+.pz-hero { background: var(--pz-ink); color: #fff; padding: 4.5rem 0; }
+.pz-hero h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.05; max-width: 16ch; margin-bottom: 1rem; }
+.pz-hero .lead { max-width: 46ch; margin-bottom: 1.5rem; }
+
+/* Cards */
+.pz-card { background: var(--pz-surface); border: 1px solid var(--pz-border); border-radius: var(--pz-radius); overflow: hidden; }
+.pz-price { font-size: 2.25rem; line-height: 1; }
+.pz-price small { font-size: 1.1rem; }
+.pz-list { padding-left: 1.1rem; }
+.pz-list li { margin-bottom: .25rem; }
+.pz-photo { width: 100%; height: 170px; object-fit: cover; display: grid; place-items: center; background: var(--pz-ink); color: var(--pz-highlight); font-size: 3.5rem; }
+
+/* Long text pages */
+.pz-text { max-width: 70ch; }
+
+/* Forms and tables */
+.pz-form { max-width: 520px; background: var(--pz-surface); border: 1px solid var(--pz-border); border-radius: var(--pz-radius); padding: 1.75rem; }
+.form-label { font-weight: 600; margin-bottom: .25rem; }
+.pz-table { background: var(--pz-surface); border: 1px solid var(--pz-border); }
+.pz-table th { white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--pz-highlight); outline-offset: 2px; }
+.form-control:not(:disabled), .form-select:not(:disabled) { background-color: var(--pz-surface); }
+.pz-table { --bs-table-bg: var(--pz-surface); }
+
+/* Package choice on Book Now */
+.pz-card:has(input:checked) { border-color: var(--pz-accent); box-shadow: inset 0 0 0 1px var(--pz-accent); }
+.is-invalid ~ .invalid-feedback { display: block; }
