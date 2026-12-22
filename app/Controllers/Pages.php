@@ -15,6 +15,8 @@ class Pages extends BaseController
         return view('home_view', [
             'title'    => 'Home',
             'packages' => (new PackageModel())->getWithFacility(),
+            // Photos for the banner slideshow
+            'slides'   => (new FacilityModel())->where('image !=', '')->orderBy('facility_id', 'DESC')->findAll(),
         ]);
     }
 

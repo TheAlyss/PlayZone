@@ -8,6 +8,13 @@ $facilityIcons = [
     'Tournament Arena' => 'bi-trophy',
     'Racing Sim'       => 'bi-speedometer2',
 ];
+$genreIcons = [
+    'Sports'   => 'bi-trophy-fill',
+    'Racing'   => 'bi-car-front-fill',
+    'Fighting' => 'bi-lightning-charge-fill',
+    'Co-op'    => 'bi-people-fill',
+    'Action'   => 'bi-joystick',
+];
 ?>
 
 <?= $this->section('content') ?>
@@ -43,7 +50,7 @@ $facilityIcons = [
             <div class="col">
                 <div class="card pz-card h-100">
                     <div class="card-body">
-                        <i class="bi bi-controller fs-3"></i>
+                        <i class="bi <?= $genreIcons[$game['genre']] ?? 'bi-controller' ?> pz-genre"></i>
                         <h3 class="h5 mb-1"><?= esc($game['name']) ?></h3>
                         <p class="text-secondary mb-0">
                             <?= esc($game['genre']) ?>, <?= esc($game['players']) ?>

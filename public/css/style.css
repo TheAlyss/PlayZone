@@ -182,26 +182,15 @@ h1, h2, h3, .navbar-brand {
     text-transform: uppercase;
 }
 
-/* PZ logo badge  */
+/* Logo beside the name */
 .pz-navbar .navbar-brand {
     display: flex;
     align-items: center;
     gap: 0.6rem;
 }
-.pz-navbar .navbar-brand::before {
-    content: "PZ";
-    display: grid;
-    place-items: center;
-    width: 2.1rem;
+.pz-navbar .navbar-brand img {
+    width: auto;
     height: 2.1rem;
-    border-radius: 8px;
-    background: linear-gradient(135deg, var(--pz-highlight), var(--pz-accent) 60%, var(--pz-accent-dark));
-    color: #fff;
-    font-family: "Barlow Condensed", sans-serif;
-    font-weight: 800;
-    font-size: 1.15rem;
-    letter-spacing: 0.04em;
-    box-shadow: 0 0 12px rgba(76, 195, 255, 0.55);
 }
 
 /* PS5-style glass  */
@@ -249,3 +238,28 @@ body {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .pz-card, .pz-form { background: var(--pz-surface); }
 }
+
+/* Home banner slideshow and game genre icons */
+.pz-hero-slides {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(5, 10, 26, 0.5);
+}
+.pz-hero-slides img {
+    display: block;
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+}
+.pz-slide-name {
+    position: absolute;
+    inset: auto 0 0;
+    margin: 0;
+    padding: 3rem 1.25rem 2.4rem;
+    background: linear-gradient(transparent, rgba(5, 10, 26, 0.85));
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+}
+.pz-genre { font-size: 1.75rem; color: var(--pz-accent); }

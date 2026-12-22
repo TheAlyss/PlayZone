@@ -3,11 +3,41 @@
 <?= $this->section('hero') ?>
 <section class="pz-hero">
     <div class="container">
-        <h1>Book your PS5 session at PlayZone</h1>
-        <p class="lead">Pick a package, choose a 2-hour slot and pay online. Your station will be ready when you arrive.</p>
-        <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-primary btn-lg" href="#packages">See packages</a>
-            <a class="btn btn-outline-light btn-lg" href="<?= base_url('directory') ?>">Games &amp; Facilities</a>
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <h1>Book your PS5 session at PlayZone</h1>
+                <p class="lead">Pick a package, choose a 2-hour slot and pay online. Your station will be ready when you arrive.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary btn-lg" href="#packages">See packages</a>
+                    <a class="btn btn-outline-light btn-lg" href="<?= base_url('directory') ?>">Games &amp; Facilities</a>
+                </div>
+            </div>
+            <?php // Hidden on phones, so the packages stay close to the top. ?>
+            <div class="col-lg-6 d-none d-lg-block">
+                <div id="heroSlides" class="carousel slide carousel-fade pz-hero-slides" data-bs-ride="carousel" data-bs-interval="4000">
+                    <div class="carousel-indicators">
+                        <?php foreach ($slides as $i => $slide): ?>
+                            <button type="button" data-bs-target="#heroSlides" data-bs-slide-to="<?= $i ?>" class="<?= $i === 0 ? 'active' : '' ?>" aria-label="Show <?= esc($slide['name'], 'attr') ?>"></button>
+                        <?php endforeach ?>
+                    </div>
+                    <div class="carousel-inner">
+                        <?php foreach ($slides as $i => $slide): ?>
+                            <div class="carousel-item <?= $i === 0 ? 'active' : '' ?>">
+                                <img src="<?= base_url('images/' . $slide['image']) ?>" alt="<?= esc($slide['name'], 'attr') ?>">
+                                <p class="pz-slide-name"><?= esc($slide['name']) ?></p>
+                            </div>
+                        <?php endforeach ?>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#heroSlides" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous photo</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#heroSlides" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next photo</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
 </section>

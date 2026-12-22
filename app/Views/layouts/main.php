@@ -23,6 +23,7 @@ $isActive    = static fn (string $path): bool => trim($path, '/') === ''
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= esc($title ?? 'Home') ?> | PlayZone</title>
+    <link rel="icon" href="<?= base_url('favicon.ico') ?>">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -31,7 +32,7 @@ $isActive    = static fn (string $path): bool => trim($path, '/') === ''
 <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg navbar-dark pz-navbar">
         <div class="container">
-            <a class="navbar-brand" href="<?= base_url('/') ?>">PlayZone</a>
+            <a class="navbar-brand" href="<?= base_url('/') ?>"><img src="<?= base_url('images/logo.png') ?>" alt="" width="240" height="148">PlayZone</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#mainNavbar" aria-controls="mainNavbar"
                 aria-expanded="false" aria-label="Toggle navigation">
