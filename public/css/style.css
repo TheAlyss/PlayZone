@@ -1,19 +1,20 @@
 /* PlayZone design. Change the colours and fonts here and every page follows. */
 :root {
-    --pz-ink: #16202a;
-    --pz-accent: #d63a24;
-    --pz-accent-dark: #b22d1a;
-    --pz-highlight: #ffc53d;
+    --pz-ink: #0a1128;
+    --pz-accent: #0070d1;
+    --pz-accent-dark: #003791;
+    --pz-highlight: #4cc3ff;
     --pz-surface: #ffffff;
-    --pz-background: #f4f5f3;
-    --pz-border: #d9dcd7;
+    --pz-background: #eef2f9;
+    --pz-border: #d3dbeb;
     --pz-radius: 6px;
 
     --bs-body-font-family: "Barlow", system-ui, sans-serif;
     --bs-body-color: var(--pz-ink);
     --bs-body-bg: var(--pz-background);
-    --bs-link-color-rgb: 178, 45, 26;
-    --bs-link-hover-color-rgb: 22, 32, 42;
+    --bs-secondary-rgb: 82, 92, 105;
+    --bs-link-color-rgb: 0, 112, 209;
+    --bs-link-hover-color-rgb: 0, 55, 145;
 }
 
 h1, h2, h3, .h4, .h5, .navbar-brand, .pz-price {
@@ -71,3 +72,180 @@ h1, h2, h3, .h4, .h5, .navbar-brand, .pz-price {
 /* Package choice on Book Now */
 .pz-card:has(input:checked) { border-color: var(--pz-accent); box-shadow: inset 0 0 0 1px var(--pz-accent); }
 .is-invalid ~ .invalid-feedback { display: block; }
+
+/* PS4 theme  */
+.pz-navbar {
+    background: linear-gradient(90deg, #050a1a, #0a1128 60%, #12214d);
+    border-bottom: 3px solid var(--pz-highlight);
+    box-shadow: 0 2px 16px rgba(76, 195, 255, 0.25);
+}
+
+.pz-hero {
+    background:
+        radial-gradient(circle at 80% 30%, rgba(76, 195, 255, 0.35), transparent 45%),
+        radial-gradient(circle at 15% 90%, rgba(0, 112, 209, 0.45), transparent 50%),
+        linear-gradient(135deg, #050a1a 0%, #0a1f5c 55%, #0070d1 130%);
+}
+
+.pz-card {
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.pz-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 112, 209, 0.25);
+    border-color: var(--pz-accent);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 14px rgba(76, 195, 255, 0.6);
+}
+
+/* Controller-button colour strip on top of the footer */
+.pz-footer {
+    border-top: 4px solid transparent;
+    border-image: linear-gradient(90deg,
+        #5bd6a4 0 25%, #ff5c6c 25% 50%,
+        #6aa8ff 50% 75%, #ff8fd0 75% 100%) 1;
+}
+
+.pz-footer a {
+    color: var(--pz-highlight);
+    text-decoration: none;
+}
+.pz-footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* PS4 flowing wave background (hero)  */
+.pz-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Keep the text and button above the waves */
+.pz-hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.pz-hero::before,
+.pz-hero::after {
+    content: "";
+    position: absolute;
+    left: -25%;
+    width: 150%;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Big ribbon */
+.pz-hero::before {
+    top: 38%;
+    height: 170%;
+    background: linear-gradient(180deg, rgba(76, 195, 255, 0.30), rgba(0, 112, 209, 0) 45%);
+    border-top: 1px solid rgba(255, 255, 255, 0.28);
+    transform: rotate(-7deg);
+    animation: pz-wave-a 16s ease-in-out infinite alternate;
+}
+
+/* Second, fainter ribbon that moves at a different speed */
+.pz-hero::after {
+    top: 55%;
+    height: 170%;
+    background: linear-gradient(180deg, rgba(120, 200, 255, 0.18), rgba(0, 112, 209, 0) 40%);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    transform: rotate(-3deg);
+    animation: pz-wave-b 22s ease-in-out infinite alternate;
+}
+
+@keyframes pz-wave-a {
+    from { transform: translate(-3%, 0) rotate(-7deg); }
+    to   { transform: translate(3%, -6%) rotate(-4deg); }
+}
+
+@keyframes pz-wave-b {
+    from { transform: translate(3%, 0) rotate(-3deg); }
+    to   { transform: translate(-4%, -5%) rotate(-6deg); }
+}
+
+/* Accessibility: stop the motion for people who turn animations off */
+@media (prefers-reduced-motion: reduce) {
+    .pz-hero::before,
+    .pz-hero::after { animation: none; }
+}
+
+h1, h2, h3, .navbar-brand {
+    letter-spacing: 0.02em;
+}
+.pz-hero h1 {
+    text-transform: uppercase;
+}
+
+/* PZ logo badge  */
+.pz-navbar .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+.pz-navbar .navbar-brand::before {
+    content: "PZ";
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--pz-highlight), var(--pz-accent) 60%, var(--pz-accent-dark));
+    color: #fff;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    box-shadow: 0 0 12px rgba(76, 195, 255, 0.55);
+}
+
+/* PS5-style glass  */
+
+/* Soft colour glows behind the content so the glass has something to blur */
+body {
+    background:
+        radial-gradient(circle at 10% 15%, rgba(76, 195, 255, 0.35), transparent 40%),
+        radial-gradient(circle at 90% 40%, rgba(0, 112, 209, 0.25), transparent 45%),
+        radial-gradient(circle at 30% 95%, rgba(130, 120, 255, 0.22), transparent 45%),
+        var(--pz-background);
+    background-attachment: fixed;
+}
+
+/* Glass boxes: cards and forms */
+.pz-card,
+.pz-form {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.35));
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 14px;
+    box-shadow:
+        0 8px 28px rgba(10, 17, 40, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);   /* glossy top edge */
+}
+
+.pz-card:hover {
+    border-color: rgba(76, 195, 255, 0.9);
+    box-shadow:
+        0 10px 32px rgba(0, 112, 209, 0.28),
+        0 0 0 1px rgba(76, 195, 255, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Tables: glass, but more opaque so the data stays easy to read */
+.pz-table {
+    --bs-table-bg: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--pz-border);
+}
+
+/* Browsers without blur support get a solid box instead */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .pz-card, .pz-form { background: var(--pz-surface); }
+}
