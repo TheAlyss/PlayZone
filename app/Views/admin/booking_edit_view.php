@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
-<div class="pz-form">
+<div class="pz-form mx-auto">
     <h1>Edit Booking #<?= $booking['booking_id'] ?></h1>
 
     <dl class="row mb-3">
@@ -33,7 +33,7 @@
             <?php endif ?>
         </div>
 
-        <button class="btn btn-primary" type="submit">Save Changes</button>
+        <button class="btn btn-primary me-2" type="submit">Save Changes</button>
         <a class="btn btn-outline-dark" href="<?= base_url('admin/bookings') ?>">Back</a>
     </form>
 </div>

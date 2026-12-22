@@ -40,7 +40,7 @@
 
         <p class="form-text">This is a mock payment for a student project. No real money is charged.</p>
 
-        <button class="btn btn-primary" type="submit">Pay RM<?= number_format($booking['amount'], 2) ?></button>
+        <button class="btn btn-primary me-2" type="submit">Pay RM<?= number_format($booking['amount'], 2) ?></button>
         <a class="btn btn-outline-dark" href="<?= base_url('profile') ?>">Pay later</a>
     </form>
 </div>

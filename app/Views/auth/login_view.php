@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
-<div class="pz-form">
+<div class="pz-form mx-auto">
     <h1>Log In</h1>
 
     <?php if ($error): ?>

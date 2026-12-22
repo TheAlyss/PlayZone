@@ -1,11 +1,8 @@
 <?= $this->extend('layouts/main') ?>
 
 <?php
-$details = [
-    'Full Name'     => $user['full_name'],
-    'Username'      => $user['username'],
-    'Customer Type' => $user['customer_type'],
-];
+// Name and customer type are already shown at the top of the card.
+$details = ['Username' => $user['username']];
 if ($user['customer_type'] === 'Corporate') {
     $details['Company Name'] = $user['company_name'];
 } else {

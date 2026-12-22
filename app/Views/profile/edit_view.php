@@ -41,7 +41,7 @@
             </div>
         </fieldset>
 
-        <button class="btn btn-primary" type="submit">Save Changes</button>
+        <button class="btn btn-primary me-2" type="submit">Save Changes</button>
         <a class="btn btn-outline-dark" href="<?= base_url('profile') ?>">Back</a>
     </form>
 </div>

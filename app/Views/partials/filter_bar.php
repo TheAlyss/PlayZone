@@ -28,7 +28,7 @@
         </select>
     </div>
     <div class="col-sm-6 col-lg-3">
-        <button class="btn btn-primary" type="submit">Filter</button>
+        <button class="btn btn-primary me-2" type="submit">Filter</button>
         <a class="btn btn-outline-dark" href="<?= base_url($filterUrl) ?>">Clear</a>
     </div>
 </form>

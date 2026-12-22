@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
-<div class="pz-form">
+<div class="pz-form mx-auto">
     <h1>Edit Customer</h1>
 
     <form method="post" action="<?= base_url('admin/customers/edit/' . $user['user_id']) ?>" novalidate>
@@ -20,7 +20,7 @@
 
         <?= $this->include('partials/detail_fields') ?>
 
-        <button class="btn btn-primary" type="submit">Save Changes</button>
+        <button class="btn btn-primary me-2" type="submit">Save Changes</button>
         <a class="btn btn-outline-dark" href="<?= base_url('admin/customers') ?>">Back</a>
     </form>
 </div>
