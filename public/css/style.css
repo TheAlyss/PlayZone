@@ -12,6 +12,7 @@
     --bs-body-font-family: "Barlow", system-ui, sans-serif;
     --bs-body-color: var(--pz-ink);
     --bs-body-bg: var(--pz-background);
+    --bs-secondary-rgb: 82, 92, 105;
     --bs-link-color-rgb: 0, 112, 209;
     --bs-link-hover-color-rgb: 0, 55, 145;
 }
@@ -241,7 +242,7 @@ body {
     --bs-table-bg: rgba(255, 255, 255, 0.72);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--pz-border);
 }
 
 /* Browsers without blur support get a solid box instead */
