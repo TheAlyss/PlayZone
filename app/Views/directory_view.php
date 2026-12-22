@@ -27,7 +27,7 @@ $facilityIcons = [
                     <?php endif ?>
                     <div class="card-body">
                         <h3 class="h5 mb-1"><?= esc($facility['name']) ?></h3>
-                        <p class="text-secondary mb-2"><?= $facility['units'] ?> available per slot</p>
+                        <p class="mb-2"><span class="badge text-bg-warning"><?= $facility['units'] ?> available per slot</span></p>
                         <p class="mb-0"><?= esc($facility['description']) ?></p>
                     </div>
                 </div>
@@ -43,6 +43,7 @@ $facilityIcons = [
             <div class="col">
                 <div class="card pz-card h-100">
                     <div class="card-body">
+                        <i class="bi bi-controller fs-3"></i>
                         <h3 class="h5 mb-1"><?= esc($game['name']) ?></h3>
                         <p class="text-secondary mb-0">
                             <?= esc($game['genre']) ?>, <?= esc($game['players']) ?>

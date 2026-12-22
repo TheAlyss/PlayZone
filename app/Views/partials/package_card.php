@@ -13,9 +13,9 @@ $isLocked = $package['corporate_only'] && session('customer_type') === 'Personal
 
         <p class="pz-price mb-3">RM<?= number_format($package['price'], 2) ?> <small>/ 2 hours</small></p>
 
-        <ul class="pz-list flex-grow-1">
+        <ul class="list-unstyled border-top pt-3 flex-grow-1">
             <?php foreach (explode("\n", $package['privileges']) as $privilege): ?>
-                <li><?= esc(trim($privilege)) ?></li>
+                <li class="d-flex gap-2 mb-1"><i class="bi bi-check-lg"></i><span><?= esc(trim($privilege)) ?></span></li>
             <?php endforeach ?>
         </ul>
 

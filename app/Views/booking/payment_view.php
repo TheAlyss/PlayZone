@@ -1,9 +1,10 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
-<div class="pz-form">
+<div class="pz-form mx-auto">
     <h1>Payment</h1>
 
+    <div class="bg-light border rounded p-3 mb-4">
     <dl class="row mb-2">
         <dt class="col-4">Package</dt>
         <dd class="col-8"><?= esc($booking['package_name']) ?></dd>
@@ -12,7 +13,8 @@
         <dt class="col-4">Time</dt>
         <dd class="col-8"><?= slot_label($booking['start_time']) ?></dd>
     </dl>
-    <p class="pz-price mb-4">RM<?= number_format($booking['amount'], 2) ?></p>
+    <p class="pz-price border-top pt-2 mb-0">RM<?= number_format($booking['amount'], 2) ?></p>
+    </div>
 
     <form method="post" action="<?= base_url('payment/' . $booking['booking_id']) ?>" novalidate>
         <?= csrf_field() ?>
