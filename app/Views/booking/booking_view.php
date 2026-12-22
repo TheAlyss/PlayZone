@@ -22,7 +22,7 @@
 
     <fieldset class="mb-4">
         <legend class="h4">2. Choose a date and time</legend>
-        <div class="row g-3">
+        <div class="row g-3 pz-card p-3 pt-0 mx-0">
             <div class="col-sm-6 col-lg-4">
                 <label class="form-label" for="booking_date">Date</label>
                 <input class="form-control<?= invalid_class('booking_date') ?>" type="date" id="booking_date" name="booking_date"

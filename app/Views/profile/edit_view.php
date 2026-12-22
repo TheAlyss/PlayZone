@@ -1,7 +1,7 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
-<div class="pz-form">
+<div class="pz-form mx-auto">
     <h1>Edit Profile</h1>
 
     <form method="post" action="<?= base_url('profile/edit') ?>" novalidate>

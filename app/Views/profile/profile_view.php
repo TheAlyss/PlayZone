@@ -18,7 +18,14 @@ $details += ['Email' => $user['email'], 'Phone' => $user['phone']];
 <h1 class="mb-4">My Profile</h1>
 
 <section class="card pz-card mb-5">
-    <div class="card-body">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
+            <i class="bi bi-person-circle fs-1"></i>
+            <div>
+                <h2 class="h4 mb-0"><?= esc($user['full_name']) ?></h2>
+                <span class="badge text-bg-dark"><?= esc($user['customer_type']) ?></span>
+            </div>
+        </div>
         <dl class="row mb-3">
             <?php foreach ($details as $label => $value): ?>
                 <dt class="col-sm-3"><?= $label ?></dt>
@@ -33,10 +40,14 @@ $details += ['Email' => $user['email'], 'Phone' => $user['phone']];
     <h2 class="mb-3">My Bookings</h2>
 
     <?php if ($bookings === []): ?>
-        <p>You have no bookings yet. <a href="<?= base_url('booking') ?>">Book your first session</a></p>
+        <div class="pz-card text-center p-5">
+            <i class="bi bi-calendar-x fs-1"></i>
+            <p>You have no bookings yet.</p>
+            <a class="btn btn-primary" href="<?= base_url('booking') ?>">Book Now</a>
+        </div>
     <?php else: ?>
         <div class="table-responsive">
-            <table class="table pz-table align-middle">
+            <table class="table table-hover pz-table align-middle">
                 <thead>
                     <tr>
                         <th>Package</th>
