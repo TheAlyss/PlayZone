@@ -61,7 +61,7 @@ class UserModel extends Model
     {
         $rules = [
             'full_name' => [
-                'rules'  => ['required', 'min_length[3]', 'max_length[100]', "regex_match[/^[\\p{L} .'@\\/-]+$/u]"],
+                'rules'  => ['required', 'min_length[3]', 'max_length[100]', "regex_match[/^\\p{L}[\\p{L} .'@\\/-]*$/u]"],
                 'errors' => [
                     'required'    => 'Enter your full name.',
                     'min_length'  => 'Full name must be at least 3 characters.',
@@ -78,7 +78,7 @@ class UserModel extends Model
                 ],
             ],
             'phone' => [
-                'rules'  => 'required|regex_match[/^0[0-9]{9,10}$/]',
+                'rules'  => 'required|regex_match[/^0[1-9][0-9]{8,9}$/]',
                 'errors' => [
                     'required'    => 'Enter your phone number.',
                     'regex_match' => 'Enter 10 or 11 digits without spaces or dashes, for example 0123456789.',
@@ -97,11 +97,12 @@ class UserModel extends Model
             ];
         } else {
             $rules['date_of_birth'] = [
-                'rules'  => 'required|valid_date[Y-m-d]|min_age[13]',
+                'rules'  => 'required|valid_date[Y-m-d]|min_age[13]|max_age[100]',
                 'errors' => [
                     'required'   => 'Enter your date of birth.',
                     'valid_date' => 'Enter a valid date.',
                     'min_age'    => 'You must be at least 13 years old to register.',
+                    'max_age'    => 'Enter your real date of birth.',
                 ],
             ];
         }
