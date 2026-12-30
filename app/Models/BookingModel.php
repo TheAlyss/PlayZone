@@ -133,10 +133,12 @@ class BookingModel extends Model
             [$package['facility_id']]
         )->getRow()->units;
 
-        $taken = $this->where('package_id', $package['package_id'])
-            ->where('booking_date', $date)
-            ->where('start_time', $startTime)
-            ->where('booking_status !=', 'Cancelled')
+        // Units belong to the facility, so bookings from every package that uses it are counted.
+        $taken = $this->join('packages', 'packages.package_id = bookings.package_id')
+            ->where('packages.facility_id', $package['facility_id'])
+            ->where('bookings.booking_date', $date)
+            ->where('bookings.start_time', $startTime)
+            ->where('bookings.booking_status !=', 'Cancelled')
             ->countAllResults();
 
         $bookingId = null;
